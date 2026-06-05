@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary My Love ❤</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            perspective: 1000px;
+            transition: background 0.5s;
+        }
+
+        /* เอฟเฟกต์หัวใจปลิวใน Background */
+        .heart-bg {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b8b;
+            animation: floatUp 4s linear infinite;
+            opacity: 0;
+            bottom: -10%;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        /* โครงสร้างกล่องของขวัญ */
+        .gift-box {
+            position: relative;
+            width: 220px;
+            height: 200px;
+            background-color: #ff85a1;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            z-index: 5;
+            transition: transform 0.5s;
+        }
+
+        /* ริบบิ้นแนวตั้งบนตัวกล่อง */
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 100%;
+            background-color: #ffffff;
+            z-index: 6;
+        }
+
+        /* ฝากล่องของขวัญ */
+        .gift-lid {
+            position: absolute;
+            top: -25px;
+            left: -10px;
+            width: 240px;
+            height: 35px;
+            background-color: #ff6b8b;
+            border-radius: 5px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            z-index: 8;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: bottom left;
+        }
+
+        /* โบว์บนฝากล่อง */
+        .gift-lid::before {
+            content: '🎀';
+            position: absolute;
+            top: -38px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 55px;
+        }
+        
+        /* ริบบิ้นแนวนอนบนฝากล่อง */
+        .gift-lid::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 100%;
+            background-color: #ffffff;
+        }
+
+        /* ข้อความหน้ากล่อง */
+        .gift-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            bottom: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+            z-index: 7;
+        }
+
+        /* แผ่นกระดาษจดหมายด้านในกล่อง */
+        .paper-letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 200px;
+            background: #fffdf6; 
+            border-radius: 4px;
+            padding: 25px 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.8s ease-in-out, width 0.6s ease-in-out, left 0.6s ease-in-out, z-index 0.1s 0.2s;
+            z-index: 3;
+            opacity: 0;
+            /* ลายเส้นบรรทัดบนกระดาษ */
+            background-image: linear-gradient(#e8e5db 1px, transparent 1px);
+            background-size: 100% 28px;
+            line-height: 28px;
+        }
+
+        /* ตกแต่งรูปภาพภายในกระดาษ */
+        .paper-letter img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ffb3c6;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            background-color: #fcfcfc;
+        }
+
+        .paper-letter h1 {
+            font-size: 1.3rem;
+            color: #d94663;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .paper-letter p {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.8;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        /* ปุ่มกดลับ "กดเข้าไปสิ" ในกระดาษจดหมาย */
+        #enterBtn {
+            display: inline-block;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            background: #ff477e;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255,71,126,.4);
+            transition: .3s;
+            margin-top: 5px;
+        }
+
+        #enterBtn:hover {
+            transform: scale(1.05);
+            background: #ff2a65;
+        }
+
+        /* ----- สเตตัสทำงานเมื่อเปิดกล่องของขวัญ ----- */
+        .gift-box.open {
+            transform: translateY(150px);
+        }
+
+        /* ดีดฝากล่องกระเด็นเปิดออก */
+        .gift-box.open .gift-lid {
+            transform: translate(-60px, -80px) rotate(-45deg);
+            opacity: 0.8;
+        }
+
+        /* ดึงกระดาษจดหมายพุ่งขยายออกมา */
+        .gift-box.open .paper-letter {
+            opacity: 1;
+            transform: translateY(-350px);
+            width: 320px; 
+            left: -50px; 
+            z-index: 10;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        /* ปุ่มแรกสุดสำหรับกดเปิดกล่อง */
+        .btn-open {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 12px 30px;
+            background-color: #ff477e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .btn-open:hover {
+            background-color: #ff2a65;
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <button class="btn-open" id="openBtn">กดตรงนี้มีอะไรให้อ่าน ❤</button>
+
+    <div class="gift-box" id="giftBox">
+        <div class="gift-lid"></div>
+        <div class="gift-text">กดข้างบน</div>
+        
+        <div class="paper-letter">
+            <img src="1039909370180789111.jpg" alt="Anniversary Image">
+            <h1>Happy Anniversary!</h1>
+            <p>
+                สุขสันต์วันครบรอบครับผมมมม รักพี่ยูนะครับ <br>
+                อยู่ด้วยกันไปนานๆ นะครับ <br>
+                ขอบคุณที่อยู่กับไนท์มานานขนาดนี้นะครับ <br>
+                พูดไม่ค่อยเก่งไม่รู้จะพิมพ์อะไรต่อ 555 <br>
+                แต่ไนท์รักพี่ยูมากๆ เลยนะครับบบบบ <br>
+                ❤ จุ๊บๆๆๆๆๆๆๆ ❤
+            </p>
+            <button id="enterBtn">กดเข้าไปสิ ❤</button>
+        </div>
+    </div>
+
+    <script>
+        const openBtn = document.getElementById('openBtn');
+        const giftBox = document.getElementById('giftBox');
+        let heartInterval;
+
+        // ทำงานเมื่อกดปุ่มเปิดกล่องครั้งแรก
+        openBtn.addEventListener('click', () => {
+            giftBox.classList.add('open'); 
+            openBtn.style.display = 'none'; 
+            
+            // เริ่มเอฟเฟกต์ทำหัวใจปลิวรอบ ๆ หน้าจอ
+            heartInterval = setInterval(createHeart, 300);
+        });
+
+        // ฟังก์ชันสุ่มสร้างหัวใจปลิว
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's'; 
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px'; 
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // โค้ดส่วนที่ 2: ระบบปุ่มกดลับแสดงหัวใจเต้นเรียงตัวอักษร I Love You
+        document.getElementById("enterBtn").onclick = function(){
+            // หยุดเอฟเฟกต์หัวใจปลิวเดิมก่อนเพื่อไม่ให้ซ้อนกัน
+            clearInterval(heartInterval);
+
+            // เคลียร์หน้าจอและตั้งค่าหน้ามืดตามที่ตั้งใจไว้
+            document.body.innerHTML = "";
+            document.body.style.background = "#000";
+            document.body.style.overflow = "hidden";
+
+            const particles = [];
+            const total = 180;
+
+            for(let i=0; i<total; i++){
+                const div = document.createElement("div");
+                div.className = "love";
+                div.innerText = "I love you";
+                document.body.appendChild(div);
+                particles.push(div);
+            }
+
+            // เพิ่ม Style พิเศษให้ข้อความเรืองแสงในความมืด
+            const style = document.createElement("style");
+            style.innerHTML = `
+                .love{
+                    position:absolute;
+                    color:#ff9bb3;
+                    font-size:12px;
+                    font-family:Arial,sans-serif;
+                    font-weight:bold;
+                    white-space:nowrap;
+                    text-shadow:
+                        0 0 5px #ff6b9a,
+                        0 0 10px #ff6b9a,
+                        0 0 20px #ff6b9a;
+                }
+            `;
+            document.head.appendChild(style);
+
+            let time = 0;
+
+            // ฟังก์ชันคำนวณกราฟคณิตศาสตร์รูปหัวใจและแอนิเมชันเต้นตุ้บตั้บ
+            function animate(){
+                time += 0.005;
+
+                const cx = innerWidth / 2;
+                const cy = innerHeight / 2;
+
+                particles.forEach((el, index)=>{
+                    const t = (index / total) * Math.PI * 2 + time;
+
+                    // สูตรสมการวาดรูปหัวใจ (Heart Curve Equation)
+                    const x = 16 * Math.pow(Math.sin(t), 3);
+                    const y = 13 * Math.cos(t)
+                            - 5 * Math.cos(2*t)
+                            - 2 * Math.cos(3*t)
+                            - Math.cos(4*t);
+
+                    const scale = 18;
+
+                    el.style.left = cx + x * scale + "px";
+                    el.style.top = cy - y * scale + "px";
+                    el.style.transform = `translate(-50%,-50%) scale(${0.7 + 0.3*Math.sin(time+t)})`;
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        };
+    </script>
+</body>
+</html>
